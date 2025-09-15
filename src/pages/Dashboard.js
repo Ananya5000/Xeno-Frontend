@@ -118,7 +118,7 @@ const Dashboard = () => {
         }, 0) / campaigns.length)}%` : "0%", icon: "📬" }
   ];
 
-
+  // Fake reviews data
   const reviews = [
     {
       id: 1,

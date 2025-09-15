@@ -35,7 +35,17 @@ const Navbar = ({ loggedIn }) => {
             <button onClick={() => navigate("/signup")} style={{ ...navBtnStyle, background: "#ff6f61", color: "#fff" }}>Signup</button>
           </>
         )}
-       
+        
+        {loggedIn && (
+          <div style={{ marginLeft: "1rem", display: "flex", alignItems: "center" }}>
+            
+            {window.localStorage.getItem("avatarUrl") ? (
+              <img src={window.localStorage.getItem("avatarUrl")} alt="avatar" style={{ width: 36, height: 36, borderRadius: "50%", boxShadow: "0 2px 8px rgba(0,0,0,0.08)" }} />
+            ) : (
+              <span style={{ width: 36, height: 36, borderRadius: "50%", background: "#e0e7ef", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 700, color: "#2d3e50" }}>?</span>
+            )}
+          </div>
+        )}
       </div>
     </nav>
   );

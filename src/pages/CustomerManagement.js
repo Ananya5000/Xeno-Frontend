@@ -45,10 +45,11 @@ const CustomerManagement = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
+      const payload = { ...form, totalSpend: Number(form.totalSpend) };
       if (editing) {
-        await API.put(`/customers/${editing}`, form);
+        await API.put(`/customers/${editing}`, payload);
       } else {
-        await API.post("/customers", form);
+        await API.post("/customers", payload);
       }
       setEditing(null);
       setForm({ name: "", email: "", totalSpend: "" });
